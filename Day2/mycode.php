@@ -43,7 +43,7 @@ function myFunction() { // function in array
   echo "I come from a function!";
 }
 
-$myArr = array("Volvo", 15, "myFunction"); // array with function
+$myArr = array("Volvo", 15, "myFunction"); // array with function 
 
 $myArr[2](); // calling the function of the array with parenthesis and without () parenthesis function will not work
 
@@ -51,4 +51,8 @@ echo "<br>";
 //The array_push() function is used to add one or more array items to the end of an existing array.
 array_push($myArr, "Orange", "Kiwi", "Lemon");
 print_r($myArr);
+
+
+
+
 
