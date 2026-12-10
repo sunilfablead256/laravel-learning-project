@@ -51,4 +51,21 @@ echo "<br>";
 //The array_push() function is used to add one or more array items to the end of an existing array.
 array_push($myArr, "Orange", "Kiwi", "Lemon");
 print_r($myArr);
+print "<br>";
 
+$x = 75;
+function testglobal(){
+    echo "global variable x has value " . $GLOBALS['x'];
+}
+testglobal();
+
+print "<br>";
+
+$str = "Sunil Solanki";
+$pattern = "/sunil/i"; // i is for case insensitive
+if(preg_match($pattern, $str)){
+    echo "pattern matched";
+}
+else{
+    echo "pattern not matched";
+}
