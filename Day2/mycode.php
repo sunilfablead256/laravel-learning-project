@@ -43,7 +43,7 @@ function myFunction() { // function in array
   echo "I come from a function!";
 }
 
-$myArr = array("Volvo", 15, "myFunction"); // array with function
+$myArr = array("Volvo", 15, "myFunction"); // array with function 
 
 $myArr[2](); // calling the function of the array with parenthesis and without () parenthesis function will not work
 
