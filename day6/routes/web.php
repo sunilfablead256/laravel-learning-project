@@ -58,14 +58,40 @@ Route::prefix('admin')->group(function (){
     });
 });
 
-
+//display all note or index route
 Route::get('/notes',function(){
     return view('notes');
 })->name('notes.index');
 
+//create from route
 Route::get('/notes/create',function(){
-    return "note created";
+    return "Note form created";
 })->name('notes.create');
+
+// store or save note
+Route::post('/notes/create',function(){
+    return "note created";
+})->name('notes.store');
+
+// single note show route
+Route::get('/notes/{id}', function ($id) {
+    return "Displaying Note ID: $id";
+})->name('notes.show');
+
+//edit a note route
+Route::get('/notes/{id}/edit', function ($id) {
+    return "you are editing Note ID: $id";
+})->name('notes.edit');
+
+//updated a note route
+Route::put('/notes/{id}', function ($id) {
+    return "Note ID: $id is updated";
+})->name('notes.update');
+
+// delete a note route
+Route::delete('/notes/{id}', function ($id) {
+    return "Note ID: $id is delted sucesssfully";
+})->name('notes.delete');
 
 
 Route::prefix('student')
