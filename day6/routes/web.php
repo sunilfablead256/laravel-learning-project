@@ -66,3 +66,16 @@ Route::get('/notes',function(){
 Route::get('/notes/create',function(){
     return "note created";
 })->name('notes.create');
+
+
+Route::prefix('student')
+    ->name('student.')
+    ->group(function () {
+        Route::get('/profile', function () {
+            return 'Student Profile';
+        })->name('profile');
+
+        Route::get('/courses', function () {
+            return 'Student Courses';
+        })->name('courses');
+});
