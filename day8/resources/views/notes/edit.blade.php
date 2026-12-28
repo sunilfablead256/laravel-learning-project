@@ -4,48 +4,73 @@
 
 @section('content')
 
-<h1>Edit Note</h1>
+<div class="note-container">
 
-<div class="card">
+    <h2>Edit Note</h2>
 
     <form action="{{ route('notes.update', $note->id) }}"
-        method="POST">
+        method="POST"
+        id="noteForm">
 
         @csrf
         @method('PUT')
 
-        <label>Title:</label>
-        <br>
+        <div class="form-group">
 
-        <input
-            type="text"
-            name="title"
-            value="{{ old('title', $note->title) }}">
+            <label for="title">
+                Note Title
+            </label>
 
-        @error('title')
-        <p style="color: red;">{{ $message }}</p>
-        @enderror
+            <input
+                type="text"
+                name="title"
+                id="title"
+                class="note-input"
+                value="{{ old('title', $note->title) }}"
+                placeholder="Enter note title">
 
-        <br><br>
+            @error('title')
+            <small class="error-message">{{ $message }}</small>
+            @enderror
 
-        <label>Description:</label>
-        <br>
+            <small id="titleCounter" class="counter">
+                0 / 100 characters
+            </small>
 
-        <textarea name="description">{{ old('description', $note->description) }}</textarea>
+        </div>
 
-        @error('description')
-        <p style="color: red;">{{ $message }}</p>
-        @enderror
+        <div class="form-group">
 
-        <br><br>
+            <label for="description">
+                Description
+            </label>
 
-        <button type="submit">Update Note</button>
+            <textarea
+                name="description"
+                id="description"
+                class="note-input"
+                rows="5"
+                placeholder="Write your note here...">{{ old('description', $note->description) }}</textarea>
+
+            @error('description')
+            <small class="error-message">{{ $message }}</small>
+            @enderror
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="save-btn">
+                Update Note
+            </button>
+
+            <a href="{{ route('notes.index') }}" class="cancel-btn">
+                Back to Notes
+            </a>
+
+        </div>
 
     </form>
-
-    <br>
-
-    <a href="{{ route('notes.index') }}">Back to Notes</a>
 
 </div>
 
