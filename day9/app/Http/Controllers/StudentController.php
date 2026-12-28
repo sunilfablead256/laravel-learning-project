@@ -74,10 +74,15 @@ class StudentController extends Controller
             ->with('success', 'Student updated successfully!');
     }
 
-    // Delete student
-    public function destroy(Student $student)
+    public function destroy(Request $request, Student $student)
     {
         $student->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Student deleted successfully!'
+            ]);
+        }
 
         return redirect()
             ->route('students.index')
