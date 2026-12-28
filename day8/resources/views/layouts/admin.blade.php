@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @vite([
+    'resources/css/app.css',
+    'resources/js/app.js'
+    ])
 
     <title>@yield('title', 'Admin Panel')</title>
 
@@ -29,7 +33,7 @@
             font-size: 22px;
         }
 
-        .container {
+        .admin-container {
             display: flex;
             min-height: calc(100vh - 60px);
         }
@@ -73,7 +77,7 @@
     {{-- Header --}}
     @include('admin.header')
 
-    <div class="container">
+    <div class="admin-container">
 
         {{-- Sidebar --}}
         @include('admin.sidebar')
